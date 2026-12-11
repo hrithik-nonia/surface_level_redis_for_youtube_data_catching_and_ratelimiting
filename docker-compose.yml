@@ -1,0 +1,19 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: shared_redis
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD}"]
+    expose:
+      - "6379"
+    networks:
+      - shared_net
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+
+networks:
+  shared_net:
+    external: true
+
+volumes:
+  redis_data:
